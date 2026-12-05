@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMR Jewels - Client KYC Form</title>
+<style>
+*{box-sizing:border-box}
+body{background:#F5F0E8;font-family:Arial,sans-serif;margin:0;padding:20px}
+.card{max-width:700px;margin:auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.header{background:#0C0C0C;text-align:center;padding:25px 20px}
+.header img{width:260px;max-width:85%;border-radius:8px}
+.header p{color:#ddd;font-size:12px;letter-spacing:2px;margin-top:15px}
+.progress{height:5px;background:#eee}
+.progress div{height:5px;background:#C6A658;width:25%;transition:.3s}
+.body{padding:25px}
+h3{color:#C6A658;font-size:14px;letter-spacing:1px}
+input{width:100%;padding:11px;margin:0;border:1px solid #ddd;border-radius:6px;font-size:14px}
+label{font-size:14px;font-weight:bold}
+.btn{background:#0C0C0C;color:#fff;width:100%;padding:15px;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+.back{background:#F0F0F0;width:100%;padding:12px;border:none;border-radius:10px;margin-top:10px;cursor:pointer}
+.file-box{border:1px dashed #ccc;padding:10px;border-radius:8px;margin-bottom:15px;font-size:14px}
+.footer{text-align:center;font-size:12px;color:#999;padding:0 0 20px 0}
+.table-wrap{overflow-x:auto;margin:10px 0 20px 0}
+table{width:100%;border-collapse:collapse;min-width:600px}
+table th{background:#0C0C0C;color:#fff;font-size:12px;padding:10px;text-align:left}
+table td{border:1px solid #eee;padding:6px}
+table td:first-child{font-size:13px;font-weight:bold;background:#F9F9F9;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="header">
+<img src="https://i.postimg.cc/nLcHrpZ6/Whats-App-Image-2026-12-05-at-4-29-13-PM.jpg">
+<p>CLIENT KYC & REGISTRATION FORM</p>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<div class="body">
+<div id="step1">
+<h3>STEP 1 OF 4 - COMPANY DETAILS</h3>
+<label>Company / Firm Name</label><input id="company" placeholder="Company / Firm Name" style="margin:8px 0 16px 0">
+<label>GST Number</label><input id="gst" placeholder="GST Number" style="margin:8px 0 16px 0">
+<label>PAN Number</label><input id="pan" placeholder="PAN Number" style="margin:8px 0 16px 0">
+<label>Office Address</label><input id="address" placeholder="Office Address" style="margin:8px 0 16px 0">
+<label>Website / Instagram</label><input id="website" placeholder="Website / Instagram" style="margin:8px 0 16px 0">
+<button class="btn" onclick="nextStep(2)">Continue →</button>
+</div>
+<div id="step2" style="display:none">
+<h3>2. DEPARTMENT WISE CONTACTS</h3>
+<div class="table-wrap"><table>
+<tr><th>DEPARTMENT</th><th>HEAD NAME</th><th>MOBILE NO.</th><th>EMAIL ID</th></tr>
+<tr><td>Owner / Director</td><td><input id="ownerName"></td><td><input id="ownerMobile"></td><td><input id="ownerEmail"></td></tr>
+<tr><td>Purchase / Buying</td><td><input id="purchaseName"></td><td><input id="purchaseMobile"></td><td><input id="purchaseEmail"></td></tr>
+<tr><td>Billing</td><td><input id="billingName"></td><td><input id="billingMobile"></td><td><input id="billingEmail"></td></tr>
+<tr><td>Payment / Accounts</td><td><input id="paymentName"></td><td><input id="paymentMobile"></td><td><input id="paymentEmail"></td></tr>
+<tr><td>Metal / Bullion</td><td><input id="metalName"></td><td><input id="metalMobile"></td><td><input id="metalEmail"></td></tr>
+<tr><td>Karigar Person</td><td><input id="karigarName"></td><td><input id="karigarMobile"></td><td><input id="karigarEmail"></td></tr>
+<tr><td>Design / Sampling</td><td><input id="designName"></td><td><input id="designMobile"></td><td><input id="designEmail"></td></tr>
+<tr><td>Quality Check (QC)</td><td><input id="qcName"></td><td><input id="qcMobile"></td><td><input id="qcEmail"></td></tr>
+<tr><td>Dispatch / Logistics</td><td><input id="dispatchName"></td><td><input id="dispatchMobile"></td><td><input id="dispatchEmail"></td></tr>
+</table></div>
+<button class="btn" onclick="nextStep(3)">Continue →</button>
+<button class="back" onclick="nextStep(1)">← Back</button>
+</div>
+<div id="step3" style="display:none">
+<h3>STEP 3 OF 4 - BANK & DOCUMENTS</h3>
+<label>Bank Name</label><input id="bank" placeholder="HDFC / ICICI / SBI" style="margin:8px 0 16px 0">
+<label>Account Number</label><input id="account" placeholder="Account Number" style="margin:8px 0 16px 0">
+<label>IFSC Code</label><input id="ifsc" placeholder="HDFC0001234" style="margin:8px 0 16px 0">
+<label>Branch</label><input id="branch" placeholder="Branch" style="margin:8px 0 16px 0">
+<label>Upload GST Certificate</label><div class="file-box"><input type="file"></div>
+<label>Upload Visiting Card</label><div class="file-box"><input type="file"></div>
+<label>Upload Cancelled Cheque</label><div class="file-box"><input type="file"></div>
+<button class="btn" onclick="nextStep(4)">Continue →</button>
+<button class="back" onclick="nextStep(2)">← Back</button>
+</div>
+<div id="step4" style="display:none">
+<h3>STEP 4 OF 4 - TERMS & REVIEW</h3>
+<label>Full Name</label><input id="fullName" placeholder="Full Name" style="margin:8px 0 16px 0">
+<label>Date</label><input id="date" type="date" style="margin:8px 0 16px 0">
+<p style="font-size:14px"><input type="checkbox" style="width:auto"> I agree to all Terms & Conditions of SMR Jewels Limited.</p>
+<button class="btn" id="submitBtn" onclick="submitKYC()">SUBMIT KYC →</button>
+<button class="back" onclick="nextStep(3)">← Back</button>
+</div>
+</div>
+<div class="footer">SMR JEWELS LIMITED • AHMEDABAD • +91 93162 24204</div>
+</div>
+<script>
+function nextStep(n){
+for(let i=1;i<=4;i++){document.getElementById('step'+i).style.display='none'}
+document.getElementById('step'+n).style.display='block';
+document.getElementById('bar').style.width=(n*25)+'%';
+window.scrollTo(0,0);
+}
+function val(id){ return document.getElementById(id) ? document.getElementById(id).value : ""; }
+function submitKYC(){
+var SHEET_URL = "PASTE_YOUR_APPS_SCRIPT_LINK_HERE";
+document.getElementById('submitBtn').innerText = "Submitting... Please Wait";
+var data = {company:val('company'),gst:val('gst'),pan:val('pan'),address:val('address'),website:val('website'),ownerName:val('ownerName'),ownerMobile:val('ownerMobile'),ownerEmail:val('ownerEmail'),purchaseName:val('purchaseName'),purchaseMobile:val('purchaseMobile'),purchaseEmail:val('purchaseEmail'),billingName:val('billingName'),billingMobile:val('billingMobile'),billingEmail:val('billingEmail'),paymentName:val('paymentName'),paymentMobile:val('paymentMobile'),paymentEmail:val('paymentEmail'),metalName:val('metalName'),metalMobile:val('metalMobile'),metalEmail:val('metalEmail'),karigarName:val('karigarName'),karigarMobile:val('karigarMobile'),karigarEmail:val('karigarEmail'),designName:val('designName'),designMobile:val('designMobile'),designEmail:val('designEmail'),qcName:val('qcName'),qcMobile:val('qcMobile'),qcEmail:val('qcEmail'),dispatchName:val('dispatchName'),dispatchMobile:val('dispatchMobile'),dispatchEmail:val('dispatchEmail'),bank:val('bank'),account:val('account'),ifsc:val('ifsc'),branch:val('branch'),upi:val('upi'),fullName:val('fullName'),date:val('date')};
+fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+.then(()=>{ alert('Thank You! KYC Submitted Successfully - SMR Jewels Limited'); document.getElementById('submitBtn').innerText="SUBMITTED ✓"; })
+.catch(()=>{ alert('Submitted! Please check Sheet'); });
+}
+</script>
+</body>
+</html>
